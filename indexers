@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Fun 💖</title>
+<style>
+body {
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background: linear-gradient(135deg,#fbc2eb,#a6c1ee);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.page {
+  text-align:center;
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.2);
+  animation:fadeIn 1s ease;
+  max-width:400px;
+}
+
+button {
+  margin:10px;
+  padding:10px 25px;
+  border-radius:30px;
+  border:none;
+  cursor:pointer;
+  background:#ff4d6d;
+  color:white;
+  font-size:16px;
+  transition:0.3s;
+}
+
+button:hover {
+  transform:scale(1.05);
+}
+
+.hidden {
+  display:none;
+}
+
+@keyframes fadeIn {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+
+@keyframes float {
+  0% {transform: translateY(0);}
+  50% {transform: translateY(-10px);}
+  100% {transform: translateY(0);}
+}
+
+.animated-emoji {
+  display:inline-block;
+  animation: float 2s infinite;
+  font-size:40px;
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+  <h1>Hy ap FAAAAATU ho? <span class="animated-emoji">😄</span></h1>
+  <button onclick="nextPage(2)">Yes</button>
+  <button onclick="nextPage(5)">No</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden" id="page2">
+  <h1>Monday ko ap ka paper hao? <span class="animated-emoji">📚</span></h1>
+  <button onclick="nextPage(3)">Yes</button>
+  <button onclick="nextPage(4)">No</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page hidden" id="page3">
+  <h1>To janaab parlo phor <span class="animated-emoji">🎉</span></h1>
+  <button onclick="nextPage(6)">Pkay ka</button>
+  <button onclick="nextPage(7)">Abhi mood nhi hai</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page hidden" id="page4">
+  <h1>Phir relax karo <span class="animated-emoji">😄</span></h1>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page hidden" id="page5">
+  <h1>Kya baat hai <span class="animated-emoji">😎</span></h1>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page hidden" id="page6">
+  <h1>Mera bachaaaaa <span class="animated-emoji">😍</span></h1>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page hidden" id="page7">
+  <h1>Kis cheez ka mood hai? Kisi ko tang kre? <span class="animated-emoji">😏</span></h1>
+</div>
+
+<script>
+function nextPage(num) {
+  const pages = document.querySelectorAll('.page');
+  pages.forEach(p => p.classList.add('hidden'));
+  document.getElementById('page'+num).classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
